@@ -14,7 +14,7 @@ h1 em, h2 em { color: var(--seal); }
 section p { margin: 0 0 16px; max-width: 26em; font-size: clamp(17px, 1.6vw, 26px); line-height: 1.45; color: #ddd1c1; }
 section small { display: block; max-width: 30em; font-size: clamp(14px, 1.15vw, 18px); color: var(--muted); }
 section small a { color: var(--bronze); }
-body.live section { position: fixed; top: 0; bottom: 0; width: 42vw; opacity: 0; visibility: hidden; }
+body.live section { position: fixed; top: 0; bottom: 0; width: 39vw; opacity: 0; visibility: hidden; }
 body.live section.right { right: 0; padding-left: 0; }
 #tags { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 #tags div { position: absolute; left: 0; top: 0; white-space: nowrap; font: 500 21px "IBM Plex Sans", sans-serif; text-shadow: 0 0 10px #000, 0 0 3px #000; }

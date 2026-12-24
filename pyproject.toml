@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [project]
 name = "datarecall"
 version = "0.1.0"
 description = "Finds withdrawn, superseded and corrected datasets in your code."
-readme = "README.md"
+dynamic = ["readme"]
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = ["pyyaml>=6"]
@@ -27,6 +27,19 @@ test = ["pytest", "pytest-xdist"]
 
 [tool.hatch.build.targets.sdist]
 exclude = ["/notes", "/.github"]
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+substitutions = [
+  { pattern = 'It is not on PyPI yet, so for now it installs from the repository.\n\n', replacement = '' },
+  { pattern = 'pip install git\+https://github.com/sharing-123/datarecall', replacement = 'pip install datarecall' },
+  { pattern = '(?s)```mermaid.*?```\n\n', replacement = '' },
+  { pattern = '<!--.*?-->', replacement = '' },
+  { pattern = 'assets/(\w+)\.webp', replacement = 'assets/pypi/\1.jpg' },
+  { pattern = """(src|srcset)=(["'])(?!https?:)""", replacement = '\1=\2https://github.com/sharing-123/datarecall/raw/main/' },
+  { pattern = '\]\((?!https?:|#)', replacement = '](https://github.com/sharing-123/datarecall/blob/main/' },
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

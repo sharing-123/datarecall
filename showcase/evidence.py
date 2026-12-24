@@ -7,6 +7,7 @@ Repositories are reported as totals. Their names never reach the output.
 """
 import json
 import math
+import os
 import platform
 import statistics
 import subprocess
@@ -18,10 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from datarecall import load_advisories, scan  # noqa: E402
+from datarecall import load_advisories, scan
 
 # Table 2 of https://arxiv.org/abs/2108.02922. Papers published in 2020 within a 20% sample, after both were taken down in 2019.
 AFTERLIFE = [{"name": "DukeMTMC", "papers": 73}, {"name": "MS-Celeb-1M", "papers": 54}]
+ADVISORIES = load_advisories()
 FAILS = {"withdrawn", "superseded", "license-changed"}
 
 
@@ -34,7 +36,7 @@ def wilson(hits, n, z=1.959964):
 
 
 def advisories():
-    every = load_advisories()
+    every = ADVISORIES
     return {
         "total": len(every),
         "status": Counter(a.status for a in every),
@@ -46,7 +48,7 @@ def advisories():
 def example():
     """The example project line by line, with the advisory each line sets off."""
     folder, hits = ROOT / "examples" / "shop", {}
-    for f in scan(folder).findings:
+    for f in scan(folder, ADVISORIES).findings:
         for line in [f.line, *f.more]:
             hits[f.path, line] = f.advisory.name
     return [{"name": p.name, "lines": [{"text": text, "hit": hits.get((p.name, i))} for i, text in
@@ -54,14 +56,14 @@ def example():
 
 
 def labelled():
-    """Each line of labelled.jsonl is an excerpt of a public file, the advisory in question and a hand given label."""
+    """Each line of labelled.jsonl is an excerpt of a public file, the advisory in question and a label given by reading the file."""
     rows = [json.loads(line) for line in (ROOT / "showcase" / "labelled.jsonl").read_text(encoding="utf8").splitlines()]
     cells, misses = Counter(), []
     with tempfile.TemporaryDirectory() as tmp:
         for i, row in enumerate(rows):
             file = Path(tmp, f"{i}{row['kind']}")
             file.write_text(row["text"], encoding="utf8")
-            found = {f.advisory.id for f in scan(file).findings}
+            found = {f.advisory.id for f in scan(file, ADVISORIES).findings}
             outcome = ("tp" if row["uses"] else "fp") if row["id"] in found else ("fn" if row["uses"] else "tn")
             cells[outcome] += 1
             if outcome in ("fp", "fn"):
@@ -100,7 +102,7 @@ def main():
     path = ROOT / "docs" / "evidence.json"
     old = json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
     shop = subprocess.run([sys.executable, "-m", "datarecall", "scan", "."], cwd=ROOT / "examples" / "shop", capture_output=True,
-                          text=True, encoding="utf8", env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
+                          check=False, text=True, encoding="utf8", env=os.environ | {"PYTHONPATH": str(ROOT / "src")})
     out = {"advisories": advisories(), "example": shop.stdout, "example_exit": shop.returncode, "files": example(),
            "afterlife": AFTERLIFE, "labelled": labelled()}
     if sys.argv[1:] or "public" in old:

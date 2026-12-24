@@ -25,7 +25,7 @@ def test_every_identifier_is_found_and_every_exception_is_silent(tmp_path, advis
     else:
         code = f"x = {value!r}\n"
     (tmp_path / "a.py").write_text(code, encoding="utf-8")
-    found = ids(scan(tmp_path, min_confidence="low"))
+    found = ids(scan(tmp_path, ALL, "low"))
     assert (advisory.id in found) == (kind != "unless")
 
 
@@ -35,7 +35,7 @@ def test_the_replacement_never_triggers_its_own_advisory(tmp_path, advisory):
     (tmp_path / "a.yaml").write_text(f"name: {advisory.replacement}\n", encoding="utf-8")
     if advisory.replacement.startswith("the improved CICIDS2017"):
         pytest.skip("the corrected files kept the original name")
-    assert advisory.id not in ids(scan(tmp_path))
+    assert advisory.id not in ids(scan(tmp_path, ALL))
 
 
 GOOD = yaml.safe_load("""

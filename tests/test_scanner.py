@@ -2,7 +2,9 @@ import json
 
 import pytest
 
-from datarecall import scan
+from datarecall import load_advisories, scan
+
+ALL = load_advisories()
 
 
 @pytest.fixture
@@ -10,7 +12,7 @@ def run(tmp_path):
     def go(text, name="a.py", level="medium"):
         file = tmp_path / name
         file.write_text(text, encoding="utf-8")
-        return {f.advisory.name: f for f in scan(tmp_path, min_confidence=level).findings}
+        return {f.advisory.name: f for f in scan(tmp_path, ALL, level).findings}
     return go
 
 
@@ -115,6 +117,11 @@ def test_repeats_collapse_into_one_finding(run):
 
 def test_line_numbers_inside_a_multiline_string(run):
     assert run("x = '''\n\nDukeMTMC\n'''")["DukeMTMC"].line == 3
+
+
+def test_odd_escapes_in_scanned_code_do_not_print_warnings(run, recwarn):
+    run(notebook(("code", "import re\nre.compile('\\s')"), ("code", "x = '\\,'")), "n.ipynb")
+    assert not recwarn.list
 
 
 def test_suppression(run):

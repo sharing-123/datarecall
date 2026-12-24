@@ -15,10 +15,10 @@ const paper = '<a href="https://arxiv.org/abs/2108.02922">Peng, Mathur and Naray
 
 const CHAPTERS = [
   ['vault', 9, `<h2><em>${s.withdrawn}</em> of these ${e.advisories.total} datasets were taken back</h2><p>One slab for every entry on the list. The cracked ones have been withdrawn by the people who published or hosted them.</p>`],
-  ['afterlife', 9, `<h2>Withdrawn in 2019, <em>still cited</em> in 2020</h2><p>Each sheet is a paper that used the data in the year after it was taken down.</p><small>A 20% sample of the literature, counted by ${paper}.</small>`],
+  ['afterlife', 9, `<h2>Withdrawn in 2019, <em>still in use</em> in 2020</h2><p>Each sheet is a paper that used the data in the year after it was taken down.</p><small>A 20% sample of the literature, counted by ${paper}.</small>`],
   ['reading', 8, `<h2>It reads your code and <em>never runs it</em></h2><p>Two short files, three datasets nobody should be starting with. Each seal marks a line you would have to change.</p>`],
   ['folding', 9, `<h2>${num(big.files_naming_it)} files, <em>one</em> entry</h2><p>A public evaluation suite names the same benchmark almost everywhere. You hear about it once.</p>`],
-  ['trays', 8, `<h2>${l.tp} caught, <em>${l.fn} missed</em></h2><p>${l.files} files from public repositories, labelled by hand before the scanner was scored on them. Precision ${l.precision}%, recall ${l.recall}%.</p><small>95% intervals ${l.precision_ci.join(' to ')} and ${l.recall_ci.join(' to ')}.</small>`],
+  ['trays', 8, `<h2>${l.tp} caught, <em>${l.fn} missed</em></h2><p>${l.files} files from public repositories, each read and labelled before the scanner was scored on it. Precision ${l.precision}%, recall ${l.recall}%.</p><small>95% intervals ${l.precision_ci.join(' to ')} and ${l.recall_ci.join(' to ')}.</small>`],
   ['rail', 8, `<h2>The bad news keeps <em>arriving</em></h2><p>${dated} entries carry a date from their source. The other ${e.advisories.total - dated} do not, and the tool says so.</p>`],
   ['colonnade', 9, `<h2>${num(ci.tests * ci.environments.length)} pearls, <em>none</em> missing</h2><p>${ci.tests} tests on ${ci.environments.length} machines. A pearl is a test that passed.</p>`],
 ].map(([id, seconds, html], i) => ({ id, seconds, html, side: i % 2 ? 'right' : 'left' }));
@@ -47,16 +47,20 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(80, 96), new THREE.MeshSta
 for (let i = 0; i < N * 3; i++) { if (i % 3 === 0) continue; const a = (i / 3) * STEP, arch = new THREE.Group(), post = new THREE.CylinderGeometry(0.13, 0.17, 6, 20);
   for (const x of [-2.4, 2.4]) { const p = new THREE.Mesh(post, bronze); p.position.set(x, 3, 0); arch.add(p); }
   const top = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.13, 14, 60, Math.PI), bronze); top.position.y = 6; arch.add(top);
-  arch.position.set(Math.sin(a) * (R + 5), 0, -Math.cos(a) * (R + 5)); arch.rotation.y = -a; scene.add(arch); }
+  arch.position.set(Math.sin(a) * (R + 13), 0, -Math.cos(a) * (R + 13)); arch.rotation.y = -a; scene.add(arch); }
+
+// A soft pool of light stands behind every room.
+const haze = (() => { const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }), x = c.getContext('2d'), h = x.createRadialGradient(128, 128, 0, 128, 128, 128); h.addColorStop(0, 'rgba(150,84,52,.62)'); h.addColorStop(0.45, 'rgba(92,40,26,.26)'); h.addColorStop(1, 'rgba(40,16,10,0)'); x.fillStyle = h; x.fillRect(0, 0, 256, 256); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; return m; })();
+CHAPTERS.forEach((c, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(24, 15), new THREE.MeshBasicMaterial({ map: haze, transparent: true, depthWrite: false, fog: false })), a = i * STEP; m.position.set(Math.sin(a) * (R + 8), 4, -Math.cos(a) * (R + 8)); m.rotation.y = -a; m.renderOrder = -1; scene.add(m); });
 
 const sets = CHAPTERS.map((c, i) => { const set = build[c.id](data), a = i * STEP; set.group.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R); set.group.rotation.y = -a; scene.add(set.group);
   set.nodes = set.tags.map(t => { const d = document.createElement('div'); d.className = t.cls ?? ''; d.textContent = t.text; return document.querySelector('#tags').appendChild(d); }); set.group.updateMatrixWorld(true); return set; });
-const lamp = new THREE.SpotLight(0xffe2bd, 900, 40, 0.62, 0.7, 1.7), rim = new THREE.SpotLight(0xff6a48, 380, 40, 0.8, 0.9, 1.7);
+const lamp = new THREE.SpotLight(0xffe2bd, 620, 40, 0.62, 0.7, 1.7), rim = new THREE.SpotLight(0xff7a50, 130, 40, 0.7, 1, 1.7);
 lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 7; lamp.shadow.bias = -0.0004; lamp.shadow.normalBias = 0.03;
 scene.add(lamp, lamp.target, rim, rim.target, new THREE.HemisphereLight(0xffe0c4, 0x1c0f0a, 0.35));
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), lens = new BokehPass(scene, camera, { focus: 11, aperture: 0.0011, maxblur: 0.007 });
-composer.addPass(new RenderPass(scene, camera)); composer.addPass(lens); composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.28, 0.5, 0.9)); composer.addPass(new OutputPass());
+composer.addPass(new RenderPass(scene, camera)); composer.addPass(lens); composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.16, 0.45, 1)); composer.addPass(new OutputPass());
 const small = () => innerWidth <= 820;
 function size() { const r = Math.min(devicePixelRatio, small() ? 1.5 : 2); renderer.setPixelRatio(r); composer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); }
 addEventListener('resize', size); size();
@@ -71,7 +75,7 @@ function draw(at, us, { sway = 0, shift = null, close = 1, words = true } = {}) 
   const turn = a + (sway * 0.16 + pointer.sx * 0.12) * (R / 40);
   eye.set(Math.sin(a) * R - Math.sin(turn) * z, ly + lift - pointer.sy * 0.8, -Math.cos(a) * R + Math.cos(turn) * z); aim.set(Math.sin(a) * R, ly, -Math.cos(a) * R);
   camera.position.copy(eye); camera.lookAt(aim); camera.aspect = w / h;
-  const side = j => (CHAPTERS[j].side === 'left' ? 0.2 : -0.2), push = small() ? 0 : shift ?? mix(side(i), side(k), ease(d));
+  const side = j => (CHAPTERS[j].side === 'left' ? 0.225 : -0.225), push = small() ? 0 : shift ?? mix(side(i), side(k), ease(d));
   camera.setViewOffset(w, h, -push * w, small() ? h * 0.17 : 0, w, h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   lamp.position.set(Math.sin(a) * (R - 6) + Math.cos(a) * 4, 13, -Math.cos(a) * (R - 6) + Math.sin(a) * 4); lamp.target.position.set(aim.x, 1.6, aim.z);
   rim.position.set(Math.sin(a) * (R + 7) - Math.cos(a) * 5, 7, -Math.cos(a) * (R + 7) - Math.sin(a) * 5); rim.target.position.copy(aim);
@@ -99,7 +103,7 @@ window.shot = {
   chapters: CHAPTERS.map(({ id, seconds }) => ({ id, seconds })),
   clip(id, t) { const i = CHAPTERS.findIndex(c => c.id === id); draw(i, j => (j === i ? loop(t) : 0), { sway: Math.sin(t * Math.PI * 2) }); text(i, 1); },
   journey(t) { travel(t, 0); },
-  banner(t) { document.body.classList.add('banner'); draw(0, () => loop(t), { sway: Math.sin(t * Math.PI * 2), shift: 0.2, close: 0.92, words: false }); text(-1, 1); },
+  banner(t) { document.body.classList.add('banner'); draw(0, () => loop(t), { sway: Math.sin(t * Math.PI * 2), shift: 0.21, close: 0.95, words: false }); text(-1, 1); },
 };
 
 if (!capture) {

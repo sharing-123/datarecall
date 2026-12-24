@@ -140,11 +140,15 @@ def _argument(call: ast.Call, position: int, keyword: str):
     return node.value if isinstance(node, ast.Constant) else None
 
 
+def _parse(source: str) -> ast.Module:
+    with warnings.catch_warnings():  # invalid escapes in the scanned code are not our business
+        warnings.simplefilter("ignore")
+        return ast.parse(source)
+
+
 def _python(source: str, rules: _Rules):
     """Yield (advisory, confidence, line, text) for one Python source."""
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        tree = ast.parse(source)
+    tree = _parse(source)
     imports, docstrings, hub_ids = {}, set(), set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -243,7 +247,7 @@ def _hits(path: Path, source: str, rules: _Rules):
 
 def _imports(source: str) -> str:
     try:
-        tree = ast.parse(source)
+        tree = _parse(source)
     except (SyntaxError, ValueError, RecursionError):
         return ""
     return "; ".join(ast.unparse(n) for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)))

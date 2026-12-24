@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # the C parser is several times faster
+
 STATUSES = ("withdrawn", "superseded", "license-changed", "corrected", "disputed")
 SOURCE_KINDS = ("author", "host", "paper", "third-party")
 MATCH_KEYS = ("huggingface", "python", "openml", "urls", "dois", "names", "weak_names", "unless")
@@ -74,7 +76,7 @@ def load_advisories(folder: str | Path | None = None) -> list[Advisory]:
         if not path.name.endswith(".yaml"):
             continue
         try:
-            record = yaml.safe_load(path.read_text(encoding="utf-8"))
+            record = yaml.load(path.read_text(encoding="utf-8"), Loader=_LOADER)
         except yaml.YAMLError as exc:
             raise ValueError(f"{path.name} is not valid YAML. {exc}") from exc
         if bad := problems(record):
