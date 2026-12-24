@@ -1,0 +1,20 @@
+id: DR-0036
+name: TACRED
+aliases: []
+status: corrected
+date: '2021-04-16'
+scope: All labels.
+reason: A full re-annotation found 23.9% of labels to be incorrect.
+source:
+  url: https://arxiv.org/abs/2104.08398
+  publisher: Stoica, Platanios and Poczos
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: Re-TACRED
+match:
+  huggingface:
+  - DFKI-SLT/tacred
+  names:
+  - TACRED
+  unless:
+  - Re-TACRED

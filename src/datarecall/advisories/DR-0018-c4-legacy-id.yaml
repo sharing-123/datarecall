@@ -1,0 +1,18 @@
+id: DR-0018
+name: C4 under its old id
+aliases:
+- c4
+status: superseded
+date: null
+scope: The old Hub id only. The data are still available under the new id.
+reason: The Hub says the old id is deprecated and will be deleted.
+source:
+  url: https://huggingface.co/datasets/legacy-datasets/c4
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: allenai/c4
+match:
+  huggingface:
+  - c4
+  - legacy-datasets/c4

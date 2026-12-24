@@ -1,0 +1,20 @@
+id: DR-0010
+name: Multilingual Amazon Reviews
+aliases:
+- amazon_reviews_multi
+status: withdrawn
+date: null
+scope: The copy hosted on the Hugging Face Hub.
+reason: The Hub marks it defunct and no longer accessible due to the decision of data providers.
+source:
+  url: https://huggingface.co/datasets/defunct-datasets/amazon_reviews_multi
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - amazon_reviews_multi
+  - defunct-datasets/amazon_reviews_multi
+  names:
+  - amazon_reviews_multi

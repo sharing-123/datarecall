@@ -1,0 +1,17 @@
+id: DR-0023
+name: ogbl-citation
+aliases: []
+status: superseded
+date: null
+scope: The first version, before ogb 1.2.4.
+reason: Negative samples in the validation and test sets were drawn incorrectly, so many nodes were
+  never sampled.
+source:
+  url: https://ogb.stanford.edu/docs/linkprop/
+  publisher: Open Graph Benchmark
+  kind: author
+  accessed: '2026-12-24'
+replacement: ogbl-citation2
+match:
+  names:
+  - ogbl-citation

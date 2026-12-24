@@ -1,0 +1,18 @@
+id: DR-0030
+name: CICIDS2017
+aliases: []
+status: corrected
+date: '2022-11-18'
+scope: The original flow files and labels.
+reason: Researchers found faults in attack orchestration, feature generation and labelling, and published
+  a corrected version.
+source:
+  url: https://intrusion-detection.distrinet-research.be/WTMC2021/
+  publisher: Engelen, Rimmer and Joosen
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: the improved CICIDS2017 linked from the source
+match:
+  names:
+  - CICIDS2017
+  - CIC-IDS-2017

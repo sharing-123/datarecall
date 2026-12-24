@@ -1,0 +1,6 @@
+- id: datarecall
+  name: datarecall
+  description: Finds withdrawn, superseded and corrected datasets in your code.
+  entry: datarecall scan
+  language: python
+  files: \.(py|pyi|ipynb|r|R|sql|ya?ml|toml|json|cfg|ini|md|rst|Rmd|qmd)$

@@ -1,0 +1,23 @@
+id: DR-0004
+name: 80 Million Tiny Images
+aliases:
+- Tiny Images
+status: withdrawn
+date: null
+scope: The original release. CIFAR-10 and CIFAR-100 are separate datasets.
+reason: The cited paper records its retraction after concerns about offensive labels and the absence
+  of consent from the people pictured.
+source:
+  url: https://arxiv.org/abs/2108.02922
+  publisher: Peng, Mathur and Narayanan
+  kind: paper
+  accessed: '2026-12-24'
+replacement: null
+match:
+  names:
+  - 80 Million Tiny Images
+  - 80MTinyImages
+  weak_names:
+  - TinyImages
+  urls:
+  - groups.csail.mit.edu/vision/TinyImages

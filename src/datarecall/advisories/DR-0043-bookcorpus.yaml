@@ -1,0 +1,20 @@
+id: DR-0043
+name: BookCorpus
+aliases: []
+status: disputed
+date: '2021-05-11'
+scope: The original corpus.
+reason: The cited paper finds thousands of duplicated books and says the corpus likely violates copyright
+  restrictions for many of them.
+source:
+  url: https://arxiv.org/abs/2105.05241
+  publisher: Bandy and Vincent
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - bookcorpus
+  - bookcorpus/bookcorpus
+  names:
+  - BookCorpus

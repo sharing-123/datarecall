@@ -1,0 +1,24 @@
+id: DR-0002
+name: DukeMTMC
+aliases:
+- DukeMTMC-reID
+status: withdrawn
+date: 2019-04
+scope: The original release and derivatives that contain its images.
+reason: The dataset was taken down in April 2019. One of its creators apologised in June 2019 and
+  noted that IRB guidelines had been violated.
+source:
+  url: https://arxiv.org/abs/2108.02922
+  publisher: Peng, Mathur and Narayanan
+  kind: paper
+  accessed: '2026-12-24'
+replacement: null
+match:
+  names:
+  - DukeMTMC
+  - DukeMTMC-reID
+  - DukeMTMC-VideoReID
+  - DukeMTMC4ReID
+  - Occluded-DukeMTMC
+  urls:
+  - vision.cs.duke.edu/DukeMTMC

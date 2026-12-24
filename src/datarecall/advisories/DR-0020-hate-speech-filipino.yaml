@@ -1,0 +1,18 @@
+id: DR-0020
+name: Hate Speech in Filipino under its old id
+aliases: []
+status: superseded
+date: null
+scope: The old Hub id only.
+reason: The Hub says the old id is deprecated and will be deleted.
+source:
+  url: https://huggingface.co/datasets/legacy-datasets/hate_speech_filipino
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: jcblaise/hatespeech_filipino
+match:
+  huggingface:
+  - hate_speech_filipino
+  - hate-speech-filipino/hate_speech_filipino
+  - legacy-datasets/hate_speech_filipino

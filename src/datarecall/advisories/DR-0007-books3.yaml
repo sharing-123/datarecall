@@ -1,0 +1,20 @@
+id: DR-0007
+name: Books3
+aliases:
+- the_pile_books3
+status: withdrawn
+date: null
+scope: The copy hosted on the Hugging Face Hub.
+reason: The Hub marks it defunct and no longer accessible due to reported copyright infringement.
+source:
+  url: https://huggingface.co/datasets/defunct-datasets/the_pile_books3
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - the_pile_books3
+  - defunct-datasets/the_pile_books3
+  names:
+  - books3

@@ -1,0 +1,16 @@
+id: DR-0024
+name: ogbg-code
+aliases: []
+status: superseded
+date: null
+scope: The first version, before ogb 1.2.5.
+reason: The prediction target, the method name, leaked into the input syntax tree.
+source:
+  url: https://ogb.stanford.edu/docs/graphprop/
+  publisher: Open Graph Benchmark
+  kind: author
+  accessed: '2026-12-24'
+replacement: ogbg-code2
+match:
+  names:
+  - ogbg-code

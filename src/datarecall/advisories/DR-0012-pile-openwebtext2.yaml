@@ -1,0 +1,20 @@
+id: DR-0012
+name: OpenWebText2 from The Pile
+aliases:
+- the_pile_openwebtext2
+status: withdrawn
+date: null
+scope: The copy hosted on the Hugging Face Hub.
+reason: The Hub marks it defunct and no longer accessible due to unavailability of the source data.
+source:
+  url: https://huggingface.co/datasets/defunct-datasets/the_pile_openwebtext2
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - the_pile_openwebtext2
+  - defunct-datasets/the_pile_openwebtext2
+  names:
+  - the_pile_openwebtext2

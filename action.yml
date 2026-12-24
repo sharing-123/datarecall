@@ -1,0 +1,18 @@
+name: datarecall
+description: Finds withdrawn, superseded and corrected datasets in your code.
+inputs:
+  path:
+    description: Folder to scan.
+    default: "."
+  fail-on:
+    description: Comma separated statuses that fail the job, or none.
+    default: withdrawn,superseded,license-changed
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+    - shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: uvx --from "$GITHUB_ACTION_PATH" datarecall scan "$SCAN_PATH" --fail-on "$FAIL_ON"

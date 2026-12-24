@@ -1,0 +1,18 @@
+id: DR-0016
+name: Common Voice on the Hub
+aliases: []
+status: superseded
+date: 2025-10
+scope: Copies on the Hugging Face Hub. The dataset itself is still published by Mozilla.
+reason: Mozilla moved Common Voice to the Mozilla Data Collective and offers it nowhere else.
+source:
+  url: https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0
+  publisher: Mozilla
+  kind: author
+  accessed: '2026-12-24'
+replacement: https://datacollective.mozillafoundation.org
+match:
+  huggingface:
+  - mozilla-foundation/common_voice_*
+  - common_voice
+  - legacy-datasets/common_voice

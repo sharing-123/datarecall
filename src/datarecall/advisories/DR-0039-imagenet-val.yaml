@@ -1,0 +1,21 @@
+id: DR-0039
+name: ImageNet ILSVRC-2012 validation labels
+aliases: []
+status: corrected
+date: '2020-06-12'
+scope: The validation labels.
+reason: Reassessed labels show smaller gains between recent models than the original labels do.
+source:
+  url: https://arxiv.org/abs/2006.07159
+  publisher: Beyer and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: ReaL labels from google-research/reassessed-imagenet
+match:
+  huggingface:
+  - imagenet-1k
+  - ILSVRC/imagenet-1k
+  python:
+  - torchvision.datasets.ImageNet
+  names:
+  - ILSVRC2012_img_val

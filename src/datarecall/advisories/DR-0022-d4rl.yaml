@@ -1,0 +1,19 @@
+id: DR-0022
+name: D4RL
+aliases: []
+status: superseded
+date: null
+scope: The offline datasets shipped through the d4rl package.
+reason: The maintainers moved the datasets to Minari with large bug fixes and continue development
+  there.
+source:
+  url: https://github.com/Farama-Foundation/D4RL
+  publisher: Farama Foundation
+  kind: author
+  accessed: '2026-12-24'
+replacement: Minari
+match:
+  python:
+  - d4rl
+  urls:
+  - rail.eecs.berkeley.edu/datasets/offline_rl

@@ -1,0 +1,25 @@
+id: DR-0001
+name: MS-Celeb-1M
+aliases:
+- MS1M
+status: withdrawn
+date: 2019-04
+scope: The original release and derivatives that contain its images.
+reason: The website was taken down in April 2019. Microsoft told the press in June 2019 that the research
+  challenge was over. The cited paper treats the removal as a response to ethical concerns, which
+  Microsoft did not state.
+source:
+  url: https://arxiv.org/abs/2108.02922
+  publisher: Peng, Mathur and Narayanan
+  kind: paper
+  accessed: '2026-12-24'
+replacement: null
+match:
+  names:
+  - MS-Celeb-1M
+  - MSCeleb1M
+  - MS1MV2
+  - MS1M-RetinaFace
+  - MS1M-IBUG
+  urls:
+  - msceleb.org

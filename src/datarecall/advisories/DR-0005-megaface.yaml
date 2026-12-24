@@ -1,0 +1,20 @@
+id: DR-0005
+name: MegaFace
+aliases:
+- MF2
+status: withdrawn
+date: null
+scope: The MegaFace and MF2 downloads.
+reason: The authors say the challenge has concluded, MegaFace is being decommissioned and its data
+  are no longer distributed.
+source:
+  url: http://megaface.cs.washington.edu/
+  publisher: University of Washington
+  kind: author
+  accessed: '2026-12-24'
+replacement: null
+match:
+  names:
+  - MegaFace
+  urls:
+  - megaface.cs.washington.edu

@@ -1,0 +1,19 @@
+id: DR-0003
+name: Brainwash
+aliases: []
+status: withdrawn
+date: null
+scope: The face detection dataset built from cafe footage.
+reason: The cited paper lists it among datasets retracted after an investigation raised concerns about
+  how the images were collected and used.
+source:
+  url: https://arxiv.org/abs/2108.02922
+  publisher: Peng, Mathur and Narayanan
+  kind: paper
+  accessed: '2026-12-24'
+replacement: null
+match:
+  weak_names:
+  - brainwash
+  urls:
+  - purl.stanford.edu/sx925dc9385

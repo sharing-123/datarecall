@@ -1,0 +1,19 @@
+id: DR-0041
+name: WN18
+aliases: []
+status: corrected
+date: '2017-07-05'
+scope: Link prediction benchmarks.
+reason: Inverse relations leak the test set into training. A simple rule reaches state of the art
+  results.
+source:
+  url: https://arxiv.org/abs/1707.01476
+  publisher: Dettmers and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: WN18RR
+match:
+  names:
+  - WN18
+  unless:
+  - WN18RR

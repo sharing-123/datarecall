@@ -1,0 +1,20 @@
+id: DR-0014
+name: MATH (competition_math)
+aliases:
+- competition_math
+status: withdrawn
+date: null
+scope: The copy at hendrycks/competition_math on the Hugging Face Hub.
+reason: The Hub has disabled access and links a DMCA takedown notice.
+source:
+  url: https://huggingface.co/datasets/hendrycks/competition_math
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - hendrycks/competition_math
+  - competition_math
+  names:
+  - competition_math

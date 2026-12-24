@@ -1,0 +1,23 @@
+id: DR-0037
+name: MMLU
+aliases: []
+status: corrected
+date: '2024-06-06'
+scope: The question set.
+reason: The cited paper estimates that 6.49% of questions contain errors.
+source:
+  url: https://arxiv.org/abs/2406.04127
+  publisher: Gema and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: edinburgh-dawg/mmlu-redux-2.0
+match:
+  huggingface:
+  - cais/mmlu
+  - hendrycks_test
+  - lukaemon/mmlu
+  names:
+  - MMLU
+  unless:
+  - MMLU-Redux
+  - MMLU-Pro

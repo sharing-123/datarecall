@@ -1,0 +1,22 @@
+id: DR-0015
+name: Boston housing prices
+aliases:
+- load_boston
+status: withdrawn
+date: null
+scope: The load_boston function in scikit-learn. Other loaders of the same data carry the same concern.
+reason: Deprecated in scikit-learn 1.0 for removal in 1.2. The maintainers say the dataset has an
+  ethical problem and strongly discourage its use outside teaching about ethics.
+source:
+  url: https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html
+  publisher: scikit-learn
+  kind: host
+  accessed: '2026-12-24'
+replacement: sklearn.datasets.fetch_california_housing
+match:
+  python:
+  - sklearn.datasets.load_boston
+  names:
+  - load_boston
+  urls:
+  - lib.stat.cmu.edu/datasets/boston

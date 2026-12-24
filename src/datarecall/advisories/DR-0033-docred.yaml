@@ -1,0 +1,21 @@
+id: DR-0033
+name: DocRED
+aliases: []
+status: corrected
+date: '2022-05-25'
+scope: The human annotated documents.
+reason: Many true relations are missing from the annotation. The revision covers 4,053 documents.
+source:
+  url: https://arxiv.org/abs/2205.12696
+  publisher: Tan and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: Re-DocRED
+match:
+  huggingface:
+  - docred
+  - thunlp/docred
+  names:
+  - DocRED
+  unless:
+  - Re-DocRED

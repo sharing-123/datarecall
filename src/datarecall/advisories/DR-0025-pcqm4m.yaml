@@ -1,0 +1,19 @@
+id: DR-0025
+name: PCQM4M
+aliases: []
+status: superseded
+date: null
+scope: The first version.
+reason: The SMILES strings did not match the reported energy gap for about 10% of molecules.
+source:
+  url: https://ogb.stanford.edu/docs/lsc/pcqm4mv2/
+  publisher: Open Graph Benchmark
+  kind: author
+  accessed: '2026-12-24'
+replacement: PCQM4Mv2
+match:
+  names:
+  - PCQM4M
+  - ogbg-lsc-pcqm4m
+  unless:
+  - PCQM4M-v2

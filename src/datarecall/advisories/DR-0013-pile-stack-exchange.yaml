@@ -1,0 +1,20 @@
+id: DR-0013
+name: Stack Exchange from The Pile
+aliases:
+- the_pile_stack_exchange
+status: withdrawn
+date: null
+scope: The copy hosted on the Hugging Face Hub.
+reason: The Hub marks it defunct and no longer accessible due to unavailability of the source data.
+source:
+  url: https://huggingface.co/datasets/defunct-datasets/the_pile_stack_exchange
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - the_pile_stack_exchange
+  - defunct-datasets/the_pile_stack_exchange
+  names:
+  - the_pile_stack_exchange

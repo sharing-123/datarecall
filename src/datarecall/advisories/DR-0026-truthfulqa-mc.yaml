@@ -1,0 +1,17 @@
+id: DR-0026
+name: TruthfulQA multiple choice, MC1 and MC2
+aliases: []
+status: superseded
+date: 2025-01
+scope: The original multiple choice targets only. The authors say earlier results remain valid.
+reason: The authors recommend a new multiple choice version with two options per question.
+source:
+  url: https://github.com/sylinrl/TruthfulQA
+  publisher: TruthfulQA authors
+  kind: author
+  accessed: '2026-12-24'
+replacement: the two option version in the same repository
+match:
+  names:
+  - truthfulqa_mc1
+  - truthfulqa_mc2

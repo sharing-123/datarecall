@@ -1,0 +1,19 @@
+id: DR-0031
+name: CSE-CIC-IDS2018
+aliases: []
+status: corrected
+date: '2022'
+scope: The original flow files and labels.
+reason: Researchers reported errors in attack orchestration, feature generation, documentation and
+  labelling, and published an improved version.
+source:
+  url: https://intrusion-detection.distrinet-research.be/CNS2022/
+  publisher: Liu and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: the improved version linked from the source
+match:
+  names:
+  - CSE-CIC-IDS2018
+  - CIC-IDS-2018
+  - CSE-CIC-IDS-2018

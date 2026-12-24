@@ -1,0 +1,20 @@
+id: DR-0042
+name: RVL-CDIP
+aliases: []
+status: disputed
+date: '2023-06-21'
+scope: Benchmark use.
+reason: The cited paper estimates 8.1% label noise and reports a large overlap between train and test,
+  along with US Social Security numbers.
+source:
+  url: https://arxiv.org/abs/2306.12550
+  publisher: Larson, Lim and Leach
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: null
+match:
+  huggingface:
+  - rvl_cdip
+  - aharley/rvl_cdip
+  names:
+  - RVL-CDIP

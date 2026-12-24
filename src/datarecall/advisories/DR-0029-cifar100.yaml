@@ -1,0 +1,27 @@
+id: DR-0029
+name: CIFAR-100
+aliases: []
+status: corrected
+date: '2020'
+scope: The test set. The training set is unchanged in the corrected version.
+reason: 10% of test images have near duplicates in the training set or in the test set itself.
+source:
+  url: https://cvjena.github.io/cifair/
+  publisher: Barz and Denzler
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: ciFAIR-100
+match:
+  huggingface:
+  - cifar100
+  - uoft-cs/cifar100
+  python:
+  - torchvision.datasets.CIFAR100
+  - keras.datasets.cifar100
+  - tensorflow.keras.datasets.cifar100
+  names:
+  - CIFAR-100
+  unless:
+  - CIFAR-10.1
+  - CIFAR-10-C
+  - CIFAR-100-C

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "datarecall"
+version = "0.1.0"
+description = "Finds withdrawn, superseded and corrected datasets in your code."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["pyyaml>=6"]
+keywords = ["datasets", "machine-learning", "audit", "linter", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+datarecall = "datarecall.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/notes", "/.github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

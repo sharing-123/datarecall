@@ -1,0 +1,18 @@
+id: DR-0032
+name: MultiWOZ 1.0 to 2.1
+aliases: []
+status: corrected
+date: '2020'
+scope: Versions before 2.2.
+reason: The repository names 2.2 as the newest corrected version.
+source:
+  url: https://github.com/budzianowski/multiwoz
+  publisher: MultiWOZ authors
+  kind: author
+  accessed: '2026-12-24'
+replacement: MultiWOZ 2.2
+match:
+  names:
+  - MultiWOZ_1.0
+  - MultiWOZ_2.0
+  - MultiWOZ_2.1

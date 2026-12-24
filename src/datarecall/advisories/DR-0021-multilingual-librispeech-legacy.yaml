@@ -1,0 +1,17 @@
+id: DR-0021
+name: Multilingual LibriSpeech under its old id
+aliases: []
+status: superseded
+date: null
+scope: The old Hub id only.
+reason: The Hub describes the legacy copy as not updated and without streaming support.
+source:
+  url: https://huggingface.co/datasets/legacy-datasets/multilingual_librispeech
+  publisher: Hugging Face
+  kind: host
+  accessed: '2026-12-24'
+replacement: facebook/multilingual_librispeech
+match:
+  huggingface:
+  - multilingual_librispeech
+  - legacy-datasets/multilingual_librispeech

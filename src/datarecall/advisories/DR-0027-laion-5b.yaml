@@ -1,0 +1,20 @@
+id: DR-0027
+name: LAION-5B
+aliases: []
+status: corrected
+date: '2024-08-30'
+scope: The original release and subsets derived from it.
+reason: Re-LAION-5B removed 2,236 links matched against lists of suspected child abuse material.
+source:
+  url: https://laion.ai/blog/relaion-5b/
+  publisher: LAION
+  kind: author
+  accessed: '2026-12-24'
+replacement: Re-LAION-5B
+match:
+  names:
+  - LAION-5B
+  - laion2B-en
+  unless:
+  - Re-LAION-5B
+  - relaion2B-en

@@ -1,0 +1,23 @@
+id: DR-0038
+name: HumanEval
+aliases: []
+status: corrected
+date: '2023-05-02'
+scope: The test cases.
+reason: The original tests miss wrong solutions. With 80 times more tests, measured pass rates fell
+  by up to 19.3 to 28.9%.
+source:
+  url: https://arxiv.org/abs/2305.01210
+  publisher: Liu and colleagues
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: HumanEval+
+match:
+  huggingface:
+  - openai_humaneval
+  - openai/openai_humaneval
+  names:
+  - HumanEval
+  unless:
+  - HumanEval+
+  - HumanEvalPlus

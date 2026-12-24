@@ -1,0 +1,20 @@
+id: DR-0006
+name: VGGFace2
+aliases: []
+status: withdrawn
+date: null
+scope: The download offered by the Visual Geometry Group.
+reason: The project page says the download links are no longer available from that website. It gives
+  no reason.
+source:
+  url: https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/
+  publisher: Visual Geometry Group, Oxford
+  kind: author
+  accessed: '2026-12-24'
+replacement: null
+match:
+  names:
+  - VGGFace2
+  - VGG-Face2
+  urls:
+  - robots.ox.ac.uk/~vgg/data/vgg_face2

@@ -1,0 +1,19 @@
+id: DR-0034
+name: CoNLL-2003 NER
+aliases: []
+status: corrected
+date: '2023'
+scope: The English named entity annotations.
+reason: CleanCoNLL corrects annotation errors in the original.
+source:
+  url: https://github.com/flairNLP/CleanCoNLL
+  publisher: Ruecker and Akbik
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: CleanCoNLL
+match:
+  huggingface:
+  - conll2003
+  - eriktks/conll2003
+  names:
+  - CoNLL-2003

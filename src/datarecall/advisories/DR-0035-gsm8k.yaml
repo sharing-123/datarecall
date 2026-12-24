@@ -1,0 +1,21 @@
+id: DR-0035
+name: GSM8K
+aliases: []
+status: corrected
+date: 2025-02
+scope: The test set.
+reason: GSM8K-Platinum fixes mislabelled answers and removes ambiguous questions.
+source:
+  url: https://huggingface.co/datasets/madrylab/gsm8k-platinum
+  publisher: Madry Lab
+  kind: third-party
+  accessed: '2026-12-24'
+replacement: madrylab/gsm8k-platinum
+match:
+  huggingface:
+  - gsm8k
+  - openai/gsm8k
+  names:
+  - GSM8K
+  unless:
+  - GSM8K-Platinum
