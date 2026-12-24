@@ -1,0 +1,32 @@
+name: Measure
+
+# Times a scan of forty public repositories on a clean machine and reports totals only.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - run: uv venv && uv pip install -e .
+      - name: Clone the forty most starred Python repositories tagged machine-learning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/repos
+          gh search repos --topic machine-learning --language python --sort stars --limit 40 --json fullName --jq '.[].fullName' > /tmp/list
+          n=0
+          while read -r name; do n=$((n+1)); echo "$name $n"; done < /tmp/list \
+            | xargs -P 8 -L 1 sh -c 'GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 "https://github.com/$0" "/tmp/repos/$1" 2>/dev/null || true'
+      - run: uv run --no-sync python showcase/evidence.py /tmp/repos/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence
+          path: docs/evidence.json
