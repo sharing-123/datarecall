@@ -1,0 +1,507 @@
+{
+ "advisories": {
+  "total": 43,
+  "status": {
+   "withdrawn": 15,
+   "superseded": 11,
+   "corrected": 15,
+   "disputed": 2
+  },
+  "source": {
+   "paper": 4,
+   "author": 10,
+   "host": 14,
+   "third-party": 15
+  },
+  "list": [
+   {
+    "id": "DR-0001",
+    "name": "MS-Celeb-1M",
+    "status": "withdrawn",
+    "date": "2019-04"
+   },
+   {
+    "id": "DR-0002",
+    "name": "DukeMTMC",
+    "status": "withdrawn",
+    "date": "2019-04"
+   },
+   {
+    "id": "DR-0003",
+    "name": "Brainwash",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0004",
+    "name": "80 Million Tiny Images",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0005",
+    "name": "MegaFace",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0006",
+    "name": "VGGFace2",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0007",
+    "name": "Books3",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0008",
+    "name": "ELI5",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0009",
+    "name": "Amazon US Reviews",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0010",
+    "name": "Multilingual Amazon Reviews",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0011",
+    "name": "BookCorpusOpen",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0012",
+    "name": "OpenWebText2 from The Pile",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0013",
+    "name": "Stack Exchange from The Pile",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0014",
+    "name": "MATH (competition_math)",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0015",
+    "name": "Boston housing prices",
+    "status": "withdrawn",
+    "date": null
+   },
+   {
+    "id": "DR-0016",
+    "name": "Common Voice on the Hub",
+    "status": "superseded",
+    "date": "2025-10"
+   },
+   {
+    "id": "DR-0017",
+    "name": "mC4 under its old id",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0018",
+    "name": "C4 under its old id",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0019",
+    "name": "BANKING77 under its old id",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0020",
+    "name": "Hate Speech in Filipino under its old id",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0021",
+    "name": "Multilingual LibriSpeech under its old id",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0022",
+    "name": "D4RL",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0023",
+    "name": "ogbl-citation",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0024",
+    "name": "ogbg-code",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0025",
+    "name": "PCQM4M",
+    "status": "superseded",
+    "date": null
+   },
+   {
+    "id": "DR-0026",
+    "name": "TruthfulQA multiple choice, MC1 and MC2",
+    "status": "superseded",
+    "date": "2025-01"
+   },
+   {
+    "id": "DR-0027",
+    "name": "LAION-5B",
+    "status": "corrected",
+    "date": "2024-08-30"
+   },
+   {
+    "id": "DR-0028",
+    "name": "CIFAR-10",
+    "status": "corrected",
+    "date": "2020"
+   },
+   {
+    "id": "DR-0029",
+    "name": "CIFAR-100",
+    "status": "corrected",
+    "date": "2020"
+   },
+   {
+    "id": "DR-0030",
+    "name": "CICIDS2017",
+    "status": "corrected",
+    "date": "2022-11-18"
+   },
+   {
+    "id": "DR-0031",
+    "name": "CSE-CIC-IDS2018",
+    "status": "corrected",
+    "date": "2022"
+   },
+   {
+    "id": "DR-0032",
+    "name": "MultiWOZ 1.0 to 2.1",
+    "status": "corrected",
+    "date": "2020"
+   },
+   {
+    "id": "DR-0033",
+    "name": "DocRED",
+    "status": "corrected",
+    "date": "2022-05-25"
+   },
+   {
+    "id": "DR-0034",
+    "name": "CoNLL-2003 NER",
+    "status": "corrected",
+    "date": "2023"
+   },
+   {
+    "id": "DR-0035",
+    "name": "GSM8K",
+    "status": "corrected",
+    "date": "2025-02"
+   },
+   {
+    "id": "DR-0036",
+    "name": "TACRED",
+    "status": "corrected",
+    "date": "2021-04-16"
+   },
+   {
+    "id": "DR-0037",
+    "name": "MMLU",
+    "status": "corrected",
+    "date": "2024-06-06"
+   },
+   {
+    "id": "DR-0038",
+    "name": "HumanEval",
+    "status": "corrected",
+    "date": "2023-05-02"
+   },
+   {
+    "id": "DR-0039",
+    "name": "ImageNet ILSVRC-2012 validation labels",
+    "status": "corrected",
+    "date": "2020-06-12"
+   },
+   {
+    "id": "DR-0040",
+    "name": "FB15k",
+    "status": "corrected",
+    "date": "2017-07-05"
+   },
+   {
+    "id": "DR-0041",
+    "name": "WN18",
+    "status": "corrected",
+    "date": "2017-07-05"
+   },
+   {
+    "id": "DR-0042",
+    "name": "RVL-CDIP",
+    "status": "disputed",
+    "date": "2023-06-21"
+   },
+   {
+    "id": "DR-0043",
+    "name": "BookCorpus",
+    "status": "disputed",
+    "date": "2021-05-11"
+   }
+  ]
+ },
+ "example": "WITHDRAWN  DukeMTMC  [DR-0002]\n    reid.yaml:2 and 1 more  DukeMTMC  (medium confidence)\n    since        2019-04\n    why          The dataset was taken down in April 2019. One of its creators apologised in June 2019 and noted that IRB guidelines had been violated.\n    applies to   The original release and derivatives that contain its images.\n    use instead  no replacement on record\n    source       https://arxiv.org/abs/2108.02922\n\nWITHDRAWN  Books3  [DR-0007]\n    train.py:4  the_pile_books3  (high confidence)\n    since        the source gives no date\n    why          The Hub marks it defunct and no longer accessible due to reported copyright infringement.\n    applies to   The copy hosted on the Hugging Face Hub.\n    use instead  no replacement on record\n    source       https://huggingface.co/datasets/defunct-datasets/the_pile_books3\n\nWITHDRAWN  Boston housing prices  [DR-0015]\n    train.py:2 and 1 more  sklearn.datasets.load_boston  (high confidence)\n    since        the source gives no date\n    why          Deprecated in scikit-learn 1.0 for removal in 1.2. The maintainers say the dataset has an ethical problem and strongly discourage its use outside teaching about ethics.\n    applies to   The load_boston function in scikit-learn. Other loaders of the same data carry the same concern.\n    use instead  sklearn.datasets.fetch_california_housing\n    source       https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html\n\n2 files scanned, 3 datasets to act on, 0 notes, 0 files skipped\n",
+ "example_exit": 1,
+ "files": [
+  {
+   "name": "train.py",
+   "lines": [
+    {
+     "text": "from datasets import load_dataset",
+     "hit": null
+    },
+    {
+     "text": "from sklearn.datasets import load_boston",
+     "hit": "Boston housing prices"
+    },
+    {
+     "text": "corpus = load_dataset(\"the_pile_books3\", split=\"train\")",
+     "hit": "Books3"
+    },
+    {
+     "text": "X, y = load_boston(return_X_y=True)",
+     "hit": "Boston housing prices"
+    }
+   ]
+  },
+  {
+   "name": "reid.yaml",
+   "lines": [
+    {
+     "text": "dataset:",
+     "hit": null
+    },
+    {
+     "text": "  name: DukeMTMC-reID",
+     "hit": "DukeMTMC"
+    },
+    {
+     "text": "  root: data/DukeMTMC-reID",
+     "hit": "DukeMTMC"
+    }
+   ]
+  }
+ ],
+ "afterlife": [
+  {
+   "name": "DukeMTMC",
+   "papers": 73
+  },
+  {
+   "name": "MS-Celeb-1M",
+   "papers": 54
+  }
+ ],
+ "labelled": {
+  "files": 129,
+  "tp": 75,
+  "fp": 5,
+  "fn": 19,
+  "tn": 30,
+  "precision": 93.8,
+  "precision_ci": [
+   86.2,
+   97.3
+  ],
+  "recall": 79.8,
+  "recall_ci": [
+   70.6,
+   86.7
+  ],
+  "mistakes": [
+   {
+    "row": 4,
+    "id": "DR-0001",
+    "outcome": "fp",
+    "why": ""
+   },
+   {
+    "row": 16,
+    "id": "DR-0016",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 20,
+    "id": "DR-0028",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 25,
+    "id": "DR-0037",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 32,
+    "id": "DR-0033",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 36,
+    "id": "DR-0033",
+    "outcome": "fp",
+    "why": ""
+   },
+   {
+    "row": 44,
+    "id": "DR-0030",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 46,
+    "id": "DR-0030",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 58,
+    "id": "DR-0015",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 60,
+    "id": "DR-0015",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 65,
+    "id": "DR-0004",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 66,
+    "id": "DR-0004",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 69,
+    "id": "DR-0001",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 71,
+    "id": "DR-0001",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 73,
+    "id": "DR-0015",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 76,
+    "id": "DR-0015",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 78,
+    "id": "DR-0015",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 87,
+    "id": "DR-0034",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 88,
+    "id": "DR-0034",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 98,
+    "id": "DR-0036",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 109,
+    "id": "DR-0014",
+    "outcome": "fp",
+    "why": ""
+   },
+   {
+    "row": 110,
+    "id": "DR-0014",
+    "outcome": "fp",
+    "why": ""
+   },
+   {
+    "row": 125,
+    "id": "DR-0038",
+    "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 129,
+    "id": "DR-0038",
+    "outcome": "fp",
+    "why": ""
+   }
+  ]
+ },
+ "public": {
+  "repos": 40,
+  "files": 94036,
+  "file_findings": 347,
+  "blocks": 43,
+  "repos_to_act_on": 7,
+  "largest": {
+   "files": 1031,
+   "files_naming_it": 77,
+   "reported_as": 1,
+   "seconds": 1.04
+  },
+  "files_per_second": 234,
+  "machine": "Linux, Python 3.13.18"
+ }
+}

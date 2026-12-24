@@ -76,7 +76,7 @@ class _Rules:
     def __init__(self, advisories: list[Advisory]):
         self.advisories = advisories
         self.hf, self.hf_globs, self.python, self.openml = {}, [], {}, {}
-        self.text = []
+        self.text, self.words, self.idle = [], {"fetchopenml"}, False
         for a in advisories:
             m = a.match
             for i in m.get("huggingface", []):
@@ -90,6 +90,8 @@ class _Rules:
             for key, level in (("names", "medium"), ("weak_names", "low")):
                 if m.get(key):
                     self.text.append((a, level, self._join(m[key]), unless, [_squash(n) for n in m[key]]))
+            self.words |= {_squash(i.split("*")[0]) for i in m.get("huggingface", [])}
+            self.words |= {_squash(i.rsplit(".", 1)[-1]) for i in m.get("python", [])}
             addresses = m.get("urls", []) + m.get("dois", [])
             if addresses:
                 links = [re.escape(u) + r"(?![A-Za-z0-9])" for u in addresses]
@@ -103,6 +105,7 @@ class _Rules:
         """Drop the text patterns that cannot occur in this file. Most files keep none."""
         squashed, small = _squash(source), copy.copy(self)
         small.text = [t for t in self.text if any(word in squashed for word in t[4])]
+        small.idle = not small.text and not any(word in squashed for word in self.words)
         return small
 
     def hub(self, name: str) -> Advisory | None:
@@ -247,6 +250,8 @@ def _hits(path: Path, source: str, rules: _Rules):
                     seen.pop(line, None)
                     seen[line] = None
                 earlier = "; ".join(seen)
+    elif rules.idle:  # nothing in this file could match, so it is not worth parsing
+        yield None, source, []
     elif kind in {".py", ".pyi"}:
         yield None, source, _code(source, rules)
     else:
