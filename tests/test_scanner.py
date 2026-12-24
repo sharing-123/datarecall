@@ -55,6 +55,11 @@ def test_a_hub_derivative_counts_only_when_the_parent_was_withdrawn(run):
     assert "DukeMTMC" in run(load.format("DukeMTMC-reID"))
 
 
+def test_a_loader_class_named_after_the_dataset_counts(run):
+    assert run("class BookCorpus(Dataset):\n    pass")["BookCorpus"].confidence == "medium"
+    assert run("class Eli5Agent:\n    pass\nclass FB15k237(Dataset):\n    pass") == {}
+
+
 def test_cifar10_is_not_mistaken_for_cifar100(run):
     assert set(run("x = 'CIFAR-100'")) == {"CIFAR-100"}
 

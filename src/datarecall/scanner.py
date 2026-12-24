@@ -176,6 +176,9 @@ def _python(source: str, rules: _Rules):
                 for name in (_argument(node, 0, "name"), _argument(node, 99, "data_id")):
                     if a := rules.openml.get(str(name).lower()):
                         yield a, "high", node.lineno, str(name)
+        elif isinstance(node, ast.ClassDef):  # class BookCorpus(Dataset) is a loader in all but name
+            for a, level, _, text in rules.in_text(node.name, False):
+                yield a, level, node.lineno, text
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
             for a, level, offset, text in rules.in_text(node.value, id(node) in docstrings):
                 # Someone's derivative is not the dataset it is named after, unless the images
