@@ -1,4 +1,5 @@
 import json
+import time
 
 import pytest
 
@@ -166,3 +167,27 @@ def test_scanning_never_changes_a_file(tmp_path):
     before = file.stat().st_mtime_ns
     scan(tmp_path)
     assert file.stat().st_mtime_ns == before
+
+
+@pytest.mark.parametrize("kind, text", [
+    (".json", '{"dataset": "cifar10"}, ' * 30_000),
+    (".yaml", "- cifar10 imagenet\n" * 30_000),
+    (".yaml", "wn18rr, wn18, " * 30_000),
+    (".py", 'x = """' + "cifar10\n" * 30_000 + '"""\n'),
+])
+def test_a_name_repeated_thirty_thousand_times_does_not_take_minutes(tmp_path, kind, text):
+    file = tmp_path / f"big{kind}"
+    file.write_text(text, encoding="utf8")
+    start = time.perf_counter()
+    assert scan(file).findings
+    assert time.perf_counter() - start < 20
+
+
+def test_a_long_notebook_that_repeats_its_imports_does_not_take_minutes(tmp_path):
+    cells = [{"cell_type": "code", "source": f"import numpy as np\nfrom datasets import load_dataset\nx = {i}\n"} for i in range(1500)]
+    cells.append({"cell_type": "code", "source": "load_dataset('gsm8k')"})
+    file = tmp_path / "long.ipynb"
+    file.write_text(json.dumps({"cells": cells, "metadata": {}, "nbformat": 4}), encoding="utf8")
+    start = time.perf_counter()
+    assert scan(file).findings[0].cell == 1501
+    assert time.perf_counter() - start < 20

@@ -10,6 +10,7 @@ import os
 import re
 import tokenize
 import warnings
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -118,7 +119,9 @@ class _Rules:
             for m in pattern.finditer(text):
                 if unless and spans is None:
                     spans = [u.span() for u in unless.finditer(text)]
-                if any(s <= m.start() and m.end() <= e for s, e in spans or ()):
+                # Exceptions come in order and never overlap, so only the last one to start can cover this.
+                k = bisect_right(spans, m.start(), key=lambda s: s[0]) if spans else 0
+                if k and m.end() <= spans[k - 1][1]:
                     continue
                 yield a, "low" if prose and level == "medium" else level, m.start(), m[0]
 
@@ -184,12 +187,15 @@ def _python(source: str, rules: _Rules):
             for a, level, _, text in rules.in_text(node.name, False):
                 yield a, level, node.lineno, text
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            breaks = None
             for a, level, offset, text in rules.in_text(node.value, id(node) in docstrings):
+                if breaks is None:
+                    breaks = [m.start() for m in re.finditer("\n", node.value)]
                 # Someone's derivative is not the dataset it is named after, unless the images
                 # or text it was built from have been withdrawn.
                 if id(node) in hub_ids and a.status != "withdrawn":
                     continue
-                yield a, level, node.lineno + node.value.count("\n", 0, offset), text
+                yield a, level, node.lineno + bisect_right(breaks, offset), text
     for tok in tokenize.generate_tokens(io.StringIO(source).readline):
         if tok.type == tokenize.COMMENT:
             for a, level, _, text in rules.in_text(tok.string, True):
@@ -223,7 +229,7 @@ def _hits(path: Path, source: str, rules: _Rules):
         if not isinstance(cells, list):
             raise ValueError("not a version 4 notebook")
         language = ((book.get("metadata") or {}).get("kernelspec") or {}).get("language", "python")
-        earlier = ""
+        earlier, seen = "", {}
         for number, cell in enumerate(cells, 1):
             text = cell.get("source", "")
             text = "".join(text) if isinstance(text, list) else str(text)
@@ -237,7 +243,10 @@ def _hits(path: Path, source: str, rules: _Rules):
                 hits = _code(earlier + "\n" + clean, rules) if earlier else _code(clean, rules)
                 shift = 1 if earlier else 0
                 yield number, text, [(a, c, n - shift, t) for a, c, n, t in hits if n > shift]
-                earlier = "; ".join(filter(None, [earlier, _imports(clean)]))
+                for line in _imports(clean):  # each import is kept once, in the place where it came last
+                    seen.pop(line, None)
+                    seen[line] = None
+                earlier = "; ".join(seen)
     elif kind in {".py", ".pyi"}:
         yield None, source, _code(source, rules)
     else:
@@ -245,12 +254,12 @@ def _hits(path: Path, source: str, rules: _Rules):
         yield None, source, list(_lines(source, rules, kind in PROSE, comment))
 
 
-def _imports(source: str) -> str:
+def _imports(source: str) -> list[str]:
     try:
         tree = _parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return ""
-    return "; ".join(ast.unparse(n) for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)))
+        return []
+    return [ast.unparse(n) for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))]
 
 
 def _files(root: Path):
@@ -294,10 +303,13 @@ def scan(path=".", advisories=None, min_confidence: str = "medium") -> Result:
         scanned += 1
         best: dict[str, Finding] = {}
         for cell, source, hits in parts:
-            lines = source.splitlines()
+            lines, ignored = source.splitlines(), {}
             for a, level, number, text in sorted(hits, key=lambda h: (h[2], -LEVELS[h[1]])):
-                line = lines[number - 1] if 0 < number <= len(lines) else ""
-                if LEVELS[level] < floor or _ignored(line, a):
+                if LEVELS[level] < floor:
+                    continue
+                if (a.id, number) not in ignored:
+                    ignored[a.id, number] = _ignored(lines[number - 1] if 0 < number <= len(lines) else "", a)
+                if ignored[a.id, number]:
                     continue
                 old, new = best.get(a.id), Finding(a, shown, number, text, level, cell)
                 if old is None:
@@ -305,7 +317,7 @@ def scan(path=".", advisories=None, min_confidence: str = "medium") -> Result:
                     continue
                 if LEVELS[level] > LEVELS[old.confidence]:
                     new.more, best[a.id], old = [*old.more, _place(old)], new, new
-                elif _place(new) != _place(old) and _place(new) not in old.more:
+                elif _place(new) != _place(old):
                     old.more.append(_place(new))
         for f in best.values():
             f.more = [p for p in dict.fromkeys(f.more) if p != _place(f)]
