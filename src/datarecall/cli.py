@@ -13,25 +13,34 @@ from .scanner import LEVELS, Result, scan
 FAIL_ON = "withdrawn,superseded,license-changed"
 
 
-def _text(result: Result, failing: set) -> str:
+def _where(f) -> str:
+    place = f"{f.path} cell {f.cell} line {f.line}" if f.cell else f"{f.path}:{f.line}"
+    more = f" and {len(f.more)} more" if f.more else ""
+    return f"{place}{more}  {f.text}  ({f.confidence} confidence)"
+
+
+def _text(result: Result, failing: set, show: int = 5) -> str:
+    """One block per dataset, so that a name used in a thousand files is still one item."""
+    groups: dict = {}
+    for f in sorted(result.findings, key=lambda f: (-LEVELS[f.confidence], f.path, f.line)):
+        groups.setdefault(f.advisory.id, []).append(f)
+    order = sorted(groups.values(), key=lambda g: (g[0].advisory.status not in failing, STATUSES.index(g[0].advisory.status), g[0].advisory.id))
     out = []
-    for f in sorted(result.findings, key=lambda f: (STATUSES.index(f.advisory.status), f.path, f.line)):
-        a = f.advisory
-        where = f"{f.path} cell {f.cell} line {f.line}" if f.cell else f"{f.path}:{f.line}"
-        out.append(f"{where}  {a.status.upper()}{'' if a.status in failing else ' (note)'}  {a.name}  [{a.id}]")
-        out.append(f"    matched      {f.text}  ({f.confidence} confidence)")
-        if f.more:
-            out.append(f"    also at      {', '.join(map(str, f.more[:8]))}{' ...' if len(f.more) > 8 else ''}")
+    for group in order:
+        a = group[0].advisory
+        out.append(f"{a.status.upper()}{'' if a.status in failing else ' (note)'}  {a.name}  [{a.id}]")
+        out += [f"    {_where(f)}" for f in group[:show]]
+        if len(group) > show:
+            out.append(f"    and {len(group) - show} more files, listed by --json")
         out.append(f"    since        {a.date or 'the source gives no date'}")
         out.append(f"    why          {a.reason}")
         out.append(f"    applies to   {a.scope}")
         out.append(f"    use instead  {a.replacement or 'no replacement on record'}")
         out.append(f"    source       {a.source['url']}\n")
-    for path, why in result.skipped:
-        out.append(f"skipped {path}  {why}")
-    bad = sum(f.advisory.status in failing for f in result.findings)
-    out.append(f"{result.scanned} files scanned, {bad} to act on, {len(result.findings) - bad} notes, "
-               f"{len(result.skipped)} skipped")
+    out += [f"skipped {path}  {why}" for path, why in result.skipped]
+    bad = sum(g[0].advisory.status in failing for g in order)
+    out.append(f"{result.scanned} files scanned, {bad} datasets to act on, {len(order) - bad} notes, "
+               f"{len(result.skipped)} files skipped")
     return "\n".join(out)
 
 

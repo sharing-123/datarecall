@@ -49,4 +49,4 @@ jobs:
           /tmp/try/bin/datarecall scan examples/shop > /tmp/out.txt || code=$?
           cat /tmp/out.txt
           test "$code" = 1
-          grep -q "3 to act on" /tmp/out.txt
+          grep -q "3 datasets to act on" /tmp/out.txt

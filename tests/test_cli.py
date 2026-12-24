@@ -12,7 +12,7 @@ def test_the_example_reports_three_datasets(capsys):
     assert main(["scan", SHOP]) == 1
     out = capsys.readouterr().out
     assert all(name in out for name in ("DukeMTMC", "Books3", "Boston housing", "fetch_california_housing", "2019-04"))
-    assert "2 files scanned, 3 to act on, 0 notes, 0 skipped" in out
+    assert "2 files scanned, 3 datasets to act on, 0 notes, 0 files skipped" in out
 
 
 def test_json(capsys):
@@ -46,3 +46,11 @@ def test_exit_codes(tmp_path, capsys):
     with pytest.raises(SystemExit) as stop:
         main(["scan", SHOP, "--fail-on", "typo"])
     assert stop.value.code == 2
+
+
+def test_a_dataset_named_in_many_files_is_reported_once(tmp_path, capsys):
+    for i in range(40):
+        (tmp_path / f"{i:02}.yaml").write_text("task: mmlu")
+    main(["scan", str(tmp_path)])
+    out = capsys.readouterr().out
+    assert out.count("DR-0037") == 1 and "and 35 more files" in out and len(out.splitlines()) < 20
