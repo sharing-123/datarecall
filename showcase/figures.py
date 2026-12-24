@@ -67,7 +67,7 @@ def numbers():
         return f"<!--{m[1]}-->{v:,}<!---->" if isinstance(v, int) else f"<!--{m[1]}-->{v}<!---->"
     text = re.sub(r"<!--(\w+)-->.*?<!---->", fill, text)
     block = "```text\n" + "\n\n".join(E["example"].strip().split("\n\n")) + "\n```"
-    text = re.sub(r"(<!-- example -->\n).*?(\n<!-- end -->)", lambda m: m[1] + block + m[2], text, flags=re.DOTALL)
+    text = re.sub(r"(<!-- example -->\n).*?(<!-- end -->)", lambda m: m[1] + block + "\n" + m[2], text, flags=re.DOTALL)
     path.write_text(text, encoding="utf8", newline="\n")
 
 

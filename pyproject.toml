@@ -26,7 +26,7 @@ datarecall = "datarecall.cli:main"
 test = ["pytest", "pytest-xdist"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/notes", "/.github"]
+exclude = ["/notes", "/.github", "/assets", "/docs", "/showcase"]
 
 [tool.hatch.metadata.hooks.fancy-pypi-readme]
 content-type = "text/markdown"

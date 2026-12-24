@@ -17,18 +17,19 @@ const CHAPTERS = [
   ['vault', 9, `<h2><em>${s.withdrawn}</em> of these ${e.advisories.total} datasets were taken back</h2><p>One slab for every entry on the list. The cracked ones have been withdrawn by the people who published or hosted them.</p>`],
   ['afterlife', 9, `<h2>Withdrawn in 2019, <em>still in use</em> in 2020</h2><p>Each sheet is a paper that used the data in the year after it was taken down.</p><small>A 20% sample of the literature, counted by ${paper}.</small>`],
   ['reading', 8, `<h2>It reads your code and <em>never runs it</em></h2><p>Two short files, three datasets nobody should be starting with. Each seal marks a line you would have to change.</p>`],
-  ['folding', 9, `<h2>${num(big.files_naming_it)} files, <em>one</em> entry</h2><p>A public evaluation suite names the same benchmark almost everywhere. You hear about it once.</p>`],
+  ['folding', 9, `<h2>${num(big.files_naming_it)} files, <em>one</em> entry</h2><p>In one public repository with ${num(big.files)} files, this many name the same dataset. You hear about it once.</p>`],
   ['trays', 8, `<h2>${l.tp} caught, <em>${l.fn} missed</em></h2><p>${l.files} files from public repositories, each read and labelled before the scanner was scored on it. Precision ${l.precision}%, recall ${l.recall}%.</p><small>95% intervals ${l.precision_ci.join(' to ')} and ${l.recall_ci.join(' to ')}.</small>`],
   ['rail', 8, `<h2>The bad news keeps <em>arriving</em></h2><p>${dated} entries carry a date from their source. The other ${e.advisories.total - dated} do not, and the tool says so.</p>`],
   ['colonnade', 9, `<h2>${num(ci.tests * ci.environments.length)} pearls, <em>none</em> missing</h2><p>${ci.tests} tests on ${ci.environments.length} machines. A pearl is a test that passed.</p>`],
 ].map(([id, seconds, html], i) => ({ id, seconds, html, side: i % 2 ? 'right' : 'left' }));
 const N = CHAPTERS.length, data = { advisories: e.advisories, afterlife: e.afterlife, files: e.files, largest: big, labelled: l, ci };
 
-document.body.classList.add('live'); if (capture) document.body.classList.add('capture');
 const story = document.querySelector('#story'), intro = story.querySelector('section');
 const sections = CHAPTERS.map(c => { const d = document.createElement('section'); d.className = c.side; d.innerHTML = c.html; return story.appendChild(d); });
 
+// Without WebGL the constructor throws, and the chapters above stay on the page as ordinary text.
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#gl'), antialias: true, preserveDrawingBuffer: capture, powerPreference: 'high-performance' });
+document.body.classList.add('live'); if (capture) document.body.classList.add('capture');
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.5, 140);
@@ -43,6 +44,8 @@ scene.background = new THREE.Color(0x0b0807); scene.fog = new THREE.Fog(0x0b0807
 // The archive is a ring. The camera walks its inner circle, so no two rooms are joined by a cut.
 const R = 34, STEP = Math.PI * 2 / N, bronze = new THREE.MeshPhysicalMaterial({ color: 0x8d5530, metalness: 1, roughness: 0.34, clearcoat: 0.4 });
 const mirror = new Reflector(new THREE.CircleGeometry(80, 96), { textureWidth: 1280, textureHeight: 720, color: 0x777777 }); mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.02; scene.add(mirror);
+// The mirrored picture runs right to left, so a camera that is shifted sideways has to be shifted the other way for it.
+{ const reflect = mirror.onBeforeRender; mirror.onBeforeRender = (r, s, c) => { const p = c.projectionMatrix.elements; p[8] = -p[8]; reflect(r, s, c); p[8] = -p[8]; }; }
 const floor = new THREE.Mesh(new THREE.CircleGeometry(80, 96), new THREE.MeshStandardMaterial({ color: 0x120d0a, roughness: 0.7, transparent: true, opacity: 0.84 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 for (let i = 0; i < N * 3; i++) { if (i % 3 === 0) continue; const a = (i / 3) * STEP, arch = new THREE.Group(), post = new THREE.CylinderGeometry(0.13, 0.17, 6, 20);
   for (const x of [-2.4, 2.4]) { const p = new THREE.Mesh(post, bronze); p.position.set(x, 3, 0); arch.add(p); }

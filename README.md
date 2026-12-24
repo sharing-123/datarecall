@@ -15,7 +15,7 @@ Some datasets are taken back after people have built on them. datarecall reads y
 
 <img src="assets/journey.webp" width="100%" alt="One unbroken walk through the seven rooms of the archive">
 
-DukeMTMC and MS-Celeb-1M were both taken down in April 2019. In a 20% sample of the papers published the year after, [Peng, Mathur and Narayanan](https://arxiv.org/abs/2108.02922) still counted 73 that used the first and 54 that used the second. A retracted article carries a notice on every page. A withdrawn dataset leaves behind a dead link and a few thousand copies, and nobody tells the training script.
+DukeMTMC and MS-Celeb-1M were both taken down in April 2019. In a 20% sample of the papers published the year after, [Peng, Mathur and Narayanan](https://arxiv.org/abs/2108.02922) still counted 73 that used the first and 54 that used the second. A retracted article usually carries a notice. A withdrawn dataset leaves behind a dead link and the copies people already made, and nobody tells the training script.
 
 ## Install
 
@@ -33,15 +33,42 @@ The only dependency is PyYAML. Python and notebooks are parsed properly, while R
 This is the whole output for the two files in [examples/shop](examples/shop).
 
 <!-- example -->
+```text
+WITHDRAWN  DukeMTMC  [DR-0002]
+    reid.yaml:2 and 1 more  DukeMTMC  (medium confidence)
+    since        2019-04
+    why          The dataset was taken down in April 2019. One of its creators apologised in June 2019 and noted that IRB guidelines had been violated.
+    applies to   The original release and derivatives that contain its images.
+    use instead  no replacement on record
+    source       https://arxiv.org/abs/2108.02922
+
+WITHDRAWN  Books3  [DR-0007]
+    train.py:4  the_pile_books3  (high confidence)
+    since        the source gives no date
+    why          The Hub marks it defunct and no longer accessible due to reported copyright infringement.
+    applies to   The copy hosted on the Hugging Face Hub.
+    use instead  no replacement on record
+    source       https://huggingface.co/datasets/defunct-datasets/the_pile_books3
+
+WITHDRAWN  Boston housing prices  [DR-0015]
+    train.py:2 and 1 more  sklearn.datasets.load_boston  (high confidence)
+    since        the source gives no date
+    why          Deprecated in scikit-learn 1.0 for removal in 1.2. The maintainers say the dataset has an ethical problem and strongly discourage its use outside teaching about ethics.
+    applies to   The load_boston function in scikit-learn. Other loaders of the same data carry the same concern.
+    use instead  sklearn.datasets.fetch_california_housing
+    source       https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html
+
+2 files scanned, 3 datasets to act on, 0 notes, 0 files skipped
+```
 <!-- end -->
 
 <img src="assets/reading.webp" width="100%" alt="A blade of light passes over two code files and leaves a wax seal on each line that names a withdrawn dataset">
 
 Withdrawn and superseded datasets give exit code 1. Corrected and disputed ones are printed as notes and leave the exit code alone, because training on CIFAR-10 is not a mistake, though you may want to know that 3.25% of its test images have near duplicates. `--fail-on` changes where that line is drawn.
 
-A name that turns up in thousands of files is still one entry.
+One of the public repositories I scanned names the same dataset in <!--largest_hits-->77<!----> of its <!--largest-->1,031<!----> files. The report has a single entry for it.
 
-<img src="assets/folding.webp" width="100%" alt="Thousands of file tiles that name the same dataset rise and fold into a single glass slab">
+<img src="assets/folding.webp" width="100%" alt="The file tiles that name the same dataset rise and fold into a single glass slab">
 
 For a line you have already thought about, add `# datarecall: ignore[DR-0002]`. To run it on every commit or pull request, use one of these.
 
@@ -60,19 +87,19 @@ For a line you have already thought about, add `# datarecall: ignore[DR-0002]`. 
 
 ## The list
 
-There are <!--total-->0<!----> entries. <!--withdrawn-->0<!----> datasets or hosted copies were withdrawn, <!--superseded-->0<!----> were superseded, <!--corrected-->0<!----> have a published correction and <!--disputed-->0<!----> are disputed. Each one is a small YAML file that names its source, says who published that source, and states which copy or version it covers. That last part matters. The Hub removed one copy of MATH after a takedown notice, which says nothing about your own copy.
+There are <!--total-->43<!----> entries. <!--withdrawn-->15<!----> datasets or hosted copies were withdrawn, <!--superseded-->11<!----> were superseded, <!--corrected-->15<!----> have a published correction and <!--disputed-->2<!----> are disputed. Each one is a small YAML file that names its source, says who published that source, and states which copy or version it covers. That last part matters. The Hub removed one copy of MATH after a takedown notice, which says nothing about your own copy.
 
 <table><tr>
 <td width="50%"><img src="assets/vault.webp" alt="One slab for each entry"><br>One slab for each entry. The sealed ones were withdrawn.</td>
 <td width="50%"><img src="assets/afterlife.webp" alt="Sheets of paper gather around two sealed slabs"><br>Papers from 2020 that used two datasets withdrawn in 2019.</td>
 </tr><tr>
-<td width="50%"><img src="assets/rail.webp" alt="Blocks stand on a rail of years"><br>Entries by the year their source gives. <!--undated-->0<!----> have no date, and the report says so.</td>
-<td width="50%"><img src="assets/colonnade.webp" alt="Columns wound with pearls"><br>One pearl for each of <!--tests-->0<!----> passing tests on <!--machines-->0<!----> machines.</td>
+<td width="50%"><img src="assets/rail.webp" alt="Blocks stand on a rail of years"><br>Entries by the year their source gives. <!--undated-->22<!----> have no date, and the report says so.</td>
+<td width="50%"><img src="assets/colonnade.webp" alt="Columns wound with pearls"><br>One pearl for each of <!--tests-->241<!----> passing tests on <!--machines-->6<!----> machines.</td>
 </tr></table>
 
 ## How well it works
 
-I collected files from public repositories with loose searches for dataset names, read each one, and wrote down whether it really used the dataset. The rules were tuned on a first batch and then frozen. The numbers below come from a second batch of <!--files-->0<!----> files that the rules had never been adjusted to.
+Files were collected from public repositories with loose searches for dataset names. Each one was read and labelled by whether it really uses the dataset. The rules were tuned on a first batch and then frozen. The numbers below come from a second batch of <!--files-->129<!----> files that the rules had never been adjusted to.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/score-dark.svg">
@@ -81,11 +108,11 @@ I collected files from public repositories with loose searches for dataset names
 
 <img src="assets/trays.webp" width="100%" alt="Marbles drop into four trays, caught, rightly quiet, missed and false alarms">
 
-It raised <!--reported-->0<!----> reports, of which <!--tp-->0<!----> were right, and it missed <!--fn-->0<!----> of <!--uses-->0<!----> real uses. Most misses fall into two groups. The dataset is named only in a comment or a Markdown cell, which is hidden by default, or the code defines its own loader, such as a local `load_boston()`. False alarms came from models, metrics and corrected versions that share a dataset's name.
+It raised <!--reported-->80<!----> reports, of which <!--tp-->75<!----> were right, and it missed <!--fn-->19<!----> of <!--uses-->94<!----> real uses. Most misses fall into two groups. The dataset is named only in a comment or a Markdown cell, which is hidden by default, or the code defines its own loader, such as a local `load_boston()`. False alarms came from models, metrics and corrected versions that share a dataset's name.
 
-One person's reading decided the labels, so treat them as careful and not as settled. The files were found by searching for the names, which makes the test harder than ordinary code and says nothing about how common these datasets are.
+The labels come from a single reading that nobody has repeated, so they will contain mistakes. They are in [showcase/labelled.jsonl](showcase/labelled.jsonl) if you want to check them. The files were found by searching for the names, which makes the test harder than ordinary code and says nothing about how common these datasets are.
 
-For speed I scanned the <!--repos-->0<!----> most starred Python repositories tagged machine-learning on a GitHub runner. That came to <!--public_files-->0<!----> files at about <!--speed-->0<!----> files a second with a warm disk cache. <!--to_act-->0<!----> of those repositories contain something to act on. I am not going to name them. A cold disk is much slower, because opening the files then takes longer than reading them.
+For speed I scanned the <!--repos-->40<!----> most starred Python repositories tagged machine-learning on a GitHub runner. That came to <!--public_files-->94,041<!----> files at about <!--speed-->770<!----> files a second with a warm disk cache. <!--to_act-->7<!----> of those repositories contain something to act on. I am not going to name them. A cold disk is much slower, because opening the files then takes longer than reading them.
 
 ## How it decides
 

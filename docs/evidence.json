@@ -491,7 +491,7 @@
  },
  "public": {
   "repos": 40,
-  "files": 94036,
+  "files": 94041,
   "file_findings": 347,
   "blocks": 43,
   "repos_to_act_on": 7,
@@ -499,9 +499,9 @@
    "files": 1031,
    "files_naming_it": 77,
    "reported_as": 1,
-   "seconds": 1.04
+   "seconds": 0.67
   },
-  "files_per_second": 234,
+  "files_per_second": 770,
   "machine": "Linux, Python 3.13.18"
  }
 }

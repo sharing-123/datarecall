@@ -79,8 +79,8 @@ export function vault({ advisories }) {
   const wall = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 6.4, 64, 1, true, Math.PI - 1.12, 2.24), new THREE.MeshBasicMaterial({ map: glow(), side: THREE.BackSide, alphaHash: true })); wall.position.set(0, 2.85, 5.4); g.add(wall);
   [slabs, rims, bars].forEach(m => m.done()); g.add(slabs, rims, bars, seals, rings);
   const count = s => advisories.status[s] ?? 0, row = [['withdrawn', 'seal'], ['superseded', 'bronze'], ['corrected', ''], ['disputed', '']];
-  const tags = row.map(([s, cls], k) => ({ text: `${count(s)} ${s}`, cls, at: V(-3.75 + k * 2.5, 6.05, 0), from: 0.1 + k * 0.12 }));
-  return { group: g, tags, look: [0, 3.05, 15.4], update(u) {
+  const tags = row.map(([s, cls], k) => ({ text: `${count(s)} ${s}`, cls, at: V([-4.15, -1.35, 1.25, 3.7][k], 6.05, 0), from: 0.1 + k * 0.12 }));
+  return { group: g, tags, look: [0, 3.05, 17], update(u) {
     for (let i = 0; i < sealed; i++) {
       const [x, y, z, ry] = place(i), t = ease(u, i / sealed * 0.55, i / sealed * 0.55 + 0.2), d = 0.1 + (1 - t) * 2.2;
       seals.put(i, x + Math.sin(ry) * d, y, z + Math.cos(ry) * d, t, 0, ry, hash(i) * 6); rings.put(i, x + Math.sin(ry) * (d + 0.07), y, z + Math.cos(ry) * (d + 0.07), t, 0, ry);
@@ -131,21 +131,21 @@ export function reading({ files }) {
   } };
 }
 
-// 4. Every file of the largest repository scanned. The ones naming the same dataset fold into a single report.
+// 4. Every file of the repository that names one dataset most often. Those files naming the same dataset fold into a single report.
 export function folding({ largest }) {
-  const n = largest.files, hits = largest.files_naming_it, g = new THREE.Group(), side = Math.ceil(Math.sqrt(n)), tile = many(n, new THREE.BoxGeometry(0.042, 0.06, 0.012), satin());
+  const n = largest.files, hits = largest.files_naming_it, g = new THREE.Group(), side = Math.ceil(Math.sqrt(n)), scale = Math.min(3, Math.sqrt(15000 / n)), tile = many(n, new THREE.BoxGeometry(0.042, 0.06, 0.012), satin());
   const flagged = new Uint8Array(n); let left = hits; for (let i = 0; i < n; i++) if (hash(i, 3) < left / (n - i)) { flagged[i] = 1; left--; }
   for (let i = 0; i < n; i++) tile.setColorAt(i, color(flagged[i] ? 0xc22a1e : 0x6e5f50));
   tile.castShadow = false; g.add(tile);
   const slab = solid(new RoundedBoxGeometry(1.5, 2.1, 0.22, 4, 0.05), glass({ thickness: 0.8 }), 0, 3.6, 0); g.add(slab);
   const tags = [{ text: `${n.toLocaleString('en')} files`, cls: 'big', at: V(-2.75, 4.7, 0), from: 0 }, { text: `${hits.toLocaleString('en')} name the same dataset`, cls: 'seal', at: V(0, 0.15, 3.4), from: 0.12 }, { text: 'one entry in the report', cls: 'bronze', at: V(2.6, 3.6, 0), from: 0.8 }];
-  return { group: g, tags, look: [0, 2.75, 15], update(u) {
+  return { group: g, tags, look: [0, 2.75, 16.2], update(u) {
     slab.scale.setScalar(0.001 + ease(u, 0.6, 0.8));
     for (let i = 0; i < n; i++) {
       const x = (i % side / side - 0.5) * 8.2, z = (Math.floor(i / side) / side - 0.5) * 6.4, y = 0.35 + 0.18 * Math.sin(x * 0.9 + z * 0.7 + u * 2);
-      if (!flagged[i]) { tile.put(i, x, y, z, 1, 0, 0.5); continue; }
+      if (!flagged[i]) { tile.put(i, x, y, z, scale, 0, 0.5); continue; }
       const t = ease(u, 0.15 + hash(i) * 0.35, 0.5 + hash(i) * 0.35), a = (1 - t) * 3 + i, r = Math.sin(t * Math.PI) * 1.4;
-      tile.put(i, x * (1 - t) + Math.cos(a) * r + t * (hash(i, 1) - 0.5) * 1.1, y * (1 - t) + 3.6 * t + t * (hash(i, 2) - 0.5) * 1.7, z * (1 - t) + Math.sin(a) * r + t * (hash(i, 5) - 0.5) * 0.12, 1 - 0.35 * t, 0, 0.5 + t * a);
+      tile.put(i, x * (1 - t) + Math.cos(a) * r + t * (hash(i, 1) - 0.5) * 1.1, y * (1 - t) + 3.6 * t + t * (hash(i, 2) - 0.5) * 1.7, z * (1 - t) + Math.sin(a) * r + t * (hash(i, 5) - 0.5) * 0.12, scale * (1 - 0.6 * t), 0, 0.5 + t * a);
     }
     tile.done();
   } };
