@@ -270,14 +270,16 @@ def scan(path=".", advisories=None, min_confidence: str = "medium") -> Result:
         raise FileNotFoundError(f"{path} does not exist")
     rules = _Rules(load_advisories() if advisories is None else advisories)
     floor = LEVELS[min_confidence]
-    findings, skipped, scanned = [], [], 0
+    findings, skipped, scanned, is_folder = [], [], 0, root.is_dir()
     for file in _files(root):
-        shown = (file.relative_to(root) if root.is_dir() else file).as_posix()
+        shown = (file.relative_to(root) if is_folder else file).as_posix()
         try:
-            if file.stat().st_size > MAX_BYTES:
+            with file.open("rb") as handle:
+                raw = handle.read(MAX_BYTES + 1)
+            if len(raw) > MAX_BYTES:
                 skipped.append((shown, "larger than 5 MB"))
                 continue
-            source = file.read_text(encoding="utf-8-sig")
+            source = raw.decode("utf-8-sig").replace("\r\n", "\n")
             parts = list(_hits(file, source, rules.narrowed(source)))
         except (OSError, ValueError, RecursionError, AttributeError) as exc:
             skipped.append((shown, f"{type(exc).__name__} {exc}"[:120]))
