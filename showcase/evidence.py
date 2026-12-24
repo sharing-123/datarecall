@@ -9,7 +9,6 @@ import json
 import math
 import os
 import platform
-import statistics
 import subprocess
 import sys
 import tempfile
@@ -80,17 +79,15 @@ def public(repos):
     files, flagged, blocks, act, most, times = 0, 0, 0, 0, None, []
     for repo in repos:
         scan(repo)  # warms the file cache
-        runs = []
-        for _ in range(5):
-            start = time.perf_counter()
-            result = scan(repo)
-            runs.append(time.perf_counter() - start)
+        start = time.perf_counter()
+        result = scan(repo)
+        times.append(time.perf_counter() - start)
         names = Counter(f.advisory.id for f in result.findings)
         files += result.scanned
         flagged += len(result.findings)
         blocks += len(names)
         act += any(f.advisory.status in FAILS for f in result.findings)
-        times.append(statistics.median(runs))
+        print(f"repository {len(times)}, {result.scanned} files, {times[-1]:.1f} s", flush=True)
         if names and (most is None or max(names.values()) > most["files_naming_it"]):
             most = {"files": result.scanned, "files_naming_it": max(names.values()), "reported_as": len(names),
                     "seconds": round(times[-1], 2)}

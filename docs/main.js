@@ -71,7 +71,7 @@ if (!capture) addEventListener('pointermove', p => { pointer.x = p.clientX / inn
 // `at` is a position on the ring, `us` says how far each scene has played, `sway` turns the camera a little.
 function draw(at, us, { sway = 0, shift = null, close = 1, words = true } = {}) {
   const i = Math.min(N - 1, Math.floor(at)), k = Math.min(N - 1, i + 1), d = at - i, A = sets[i], B = sets[k], a = at * STEP, w = innerWidth, h = innerHeight;
-  const wide = small() ? 1.62 : Math.max(1, 1.85 / (w / h)), ly = mix(A.look[1], B.look[1], d), z = mix(A.look[2], B.look[2], d) * wide * close + Math.sin(d * Math.PI) * 3.5, lift = mix(A.lift ?? 0.7, B.lift ?? 0.7, d);
+  const wide = Math.max(1, (small() ? 1.13 : 1.85) / (w / h)), ly = mix(A.look[1], B.look[1], d), z = mix(A.look[2], B.look[2], d) * wide * close + Math.sin(d * Math.PI) * 3.5, lift = mix(A.lift ?? 0.7, B.lift ?? 0.7, d);
   const turn = a + (sway * 0.16 + pointer.sx * 0.12) * (R / 40);
   eye.set(Math.sin(a) * R - Math.sin(turn) * z, ly + lift - pointer.sy * 0.8, -Math.cos(a) * R + Math.cos(turn) * z); aim.set(Math.sin(a) * R, ly, -Math.cos(a) * R);
   camera.position.copy(eye); camera.lookAt(aim); camera.aspect = w / h;

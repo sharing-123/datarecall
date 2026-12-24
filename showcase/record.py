@@ -53,6 +53,8 @@ def film(page, name, script, seconds, quality=74):
     count = round(seconds * FPS)
     frames = [grab(page, script % (i / count)) for i in range(count)]
     path = ASSETS / f"{name}.webp"
+    (ASSETS / "pypi").mkdir(parents=True, exist_ok=True)  # PyPI shows a still
+    frames[count * 5 // 8].save(ASSETS / "pypi" / f"{name}.jpg", quality=86)
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0, quality=quality, method=4)
     print(f"{path.name}: {count} frames, {path.stat().st_size / 1e6:.1f} MB", flush=True)
 

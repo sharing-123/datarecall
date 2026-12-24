@@ -19,7 +19,7 @@ jobs:
         os: [ubuntu-latest]
         python: ["3.11", "3.12", "3.13", "3.14"]
         include:
-          - {os: ubuntu-latest, python: "3.11", extra: "pyyaml==6.0.1"}
+          - {os: ubuntu-latest, python: "3.11", extra: "pyyaml==6.0.1"} # joins the 3.11 job above, the oldest of both
           - {os: windows-latest, python: "3.13"}
           - {os: macos-latest, python: "3.13"}
     steps:

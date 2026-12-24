@@ -58,7 +58,7 @@ function inscribed(w, h, draw, px = 1024) {
 function glow() {
   const c = Object.assign(document.createElement('canvas'), { width: 512, height: 256 }), x = c.getContext('2d'), v = x.createLinearGradient(0, 0, 0, 256), h = x.createLinearGradient(0, 0, 512, 0);
   v.addColorStop(0, '#120a07'); v.addColorStop(0.45, '#6b4026'); v.addColorStop(1, '#170d09'); x.fillStyle = v; x.fillRect(0, 0, 512, 256);
-  h.addColorStop(0, '#0b0807'); h.addColorStop(0.2, '#0b080700'); h.addColorStop(0.8, '#0b080700'); h.addColorStop(1, '#0b0807'); x.fillStyle = h; x.fillRect(0, 0, 512, 256);
+  h.addColorStop(0.03, '#0000'); h.addColorStop(0.22, '#000'); h.addColorStop(0.78, '#000'); h.addColorStop(0.97, '#0000'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = h; x.fillRect(0, 0, 512, 256);
   const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; return m;
 }
 
@@ -76,7 +76,7 @@ export function vault({ advisories }) {
     if (i >= sealed) { bars.put(i - sealed, x + Math.sin(ry) * 0.1, y, z + 0.1, 1, 0, ry, a.status === 'disputed' ? 0.6 : 0); bars.setColorAt(i - sealed, color({ superseded: 0xd08a4e, corrected: C.ivory, disputed: 0x8d8277 }[a.status])); }
     else { const m = lines(cracks(w, h, i)); m.position.set(x + Math.sin(ry) * 0.09, y, z + 0.09); m.rotation.y = ry; g.add(m); marks.push(m); }
   });
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 6.4, 64, 1, true, Math.PI - 1.12, 2.24), new THREE.MeshBasicMaterial({ map: glow(), side: THREE.BackSide })); wall.position.set(0, 2.85, 5.4); g.add(wall);
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 6.4, 64, 1, true, Math.PI - 1.12, 2.24), new THREE.MeshBasicMaterial({ map: glow(), side: THREE.BackSide, alphaHash: true })); wall.position.set(0, 2.85, 5.4); g.add(wall);
   [slabs, rims, bars].forEach(m => m.done()); g.add(slabs, rims, bars, seals, rings);
   const count = s => advisories.status[s] ?? 0, row = [['withdrawn', 'seal'], ['superseded', 'bronze'], ['corrected', ''], ['disputed', '']];
   const tags = row.map(([s, cls], k) => ({ text: `${count(s)} ${s}`, cls, at: V(-3.75 + k * 2.5, 6.05, 0), from: 0.1 + k * 0.12 }));
@@ -151,7 +151,7 @@ export function folding({ largest }) {
   } };
 }
 
-// 5. The hand labelled files, one marble each, dropped into the tray they earned.
+// 5. The labelled files, one marble each, dropped into the tray they earned.
 export function trays({ labelled: l }) {
   const g = new THREE.Group(), kinds = [['tp', 'caught', 0xb3141f, 'seal'], ['tn', 'rightly quiet', C.ivory, ''], ['fn', 'missed', 0x6f6257, 'bronze'], ['fp', l.fp === 1 ? 'false alarm' : 'false alarms', 0xc98242, 'bronze']], n = l.files, balls = many(n, new THREE.SphereGeometry(0.17, 28, 20), satin()), spots = [], tags = [];
   kinds.forEach(([k, name, c, cls], q) => {

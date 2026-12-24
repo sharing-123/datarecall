@@ -109,7 +109,7 @@ An exact id inside `load_dataset`, a known loader such as `CIFAR10` from torchvi
 
 A name assembled at run time is invisible, and so is a renamed file on your disk. File hashes are not checked. Someone's reupload under an unrelated name will pass. The list is short, it leans towards vision, language and graph benchmarks in English, and it was last read against its sources in December 2026. Silence means that nothing on the list was found. It is not a clean bill of health, and nothing here is legal advice.
 
-`aibom` lists the AI components of a repository, and on the example above it reports that `load_dataset` is called without saying what is loaded. `datasetvet` examines the contents and licence of one Hugging Face dataset that you name. Both are worth running, for different questions.
+`aibom` lists the AI components of a repository, and on the example above it quotes the `load_dataset` line and advises you to check the licence, without knowing that this dataset was withdrawn. `datasetvet` examines the contents and licence of one Hugging Face dataset that you name. Both are worth running, for different questions. A shared public record of deprecated datasets was proposed by [Luccioni, Crawford and colleagues](https://arxiv.org/abs/2111.04424) in 2021, and this list is a small attempt at one that a build can read.
 
 ## Correcting an entry
 
