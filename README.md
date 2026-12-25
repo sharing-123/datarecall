@@ -2,11 +2,11 @@
 
 # datarecall
 
-[![CI](https://github.com/sharing-123/datarecall/actions/workflows/ci.yml/badge.svg)](https://github.com/sharing-123/datarecall/actions/workflows/ci.yml) ![Python 3.11 to 3.14](https://img.shields.io/badge/python-3.11_to_3.14-8f5727) ![MIT](https://img.shields.io/badge/license-MIT-b3202a)
+[![CI](https://github.com/sharing-123/datarecall/actions/workflows/ci.yml/badge.svg)](https://github.com/sharing-123/datarecall/actions/workflows/ci.yml) ![Python 3.11 to 3.14](https://img.shields.io/badge/python-3.11_to_3.14-8f5727) ![MIT](https://img.shields.io/badge/license-MIT-b3202a) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sharing-123/datarecall/blob/main/examples/datarecall.ipynb)
 
 Some datasets are taken back after people have built on them. datarecall reads your source tree and tells you which of yours are on that list, where they are used, and what the primary source says.
 
-[Install](#install) · [What it prints](#what-it-prints) · [How well it works](#how-well-it-works) · [Where it falls short](#where-it-falls-short) · [Correcting an entry](#correcting-an-entry)
+[Install](#install) · [Using it](#using-it) · [What it prints](#what-it-prints) · [How well it works](#how-well-it-works) · [Where it falls short](#where-it-falls-short) · [Correcting an entry](#correcting-an-entry)
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/cards-dark.svg">
@@ -27,6 +27,34 @@ datarecall scan .
 ```
 
 The only dependency is PyYAML. Python and notebooks are parsed properly, while R, SQL, YAML, TOML, JSON and Markdown are searched as text. Your code is never executed and nothing leaves the machine. The report quotes the text it matched, so dataset names will show up in your CI logs. Use `--sarif` or `--json` with a redirect if that matters to you.
+
+## Using it
+
+Run it at the top of a project. Every finding names the file and line, the reason, and the page that says so.
+
+| To do this | Run this |
+|---|---|
+| scan the current folder | `datarecall scan .` |
+| scan one file or several folders | `datarecall scan train.py configs` |
+| include names in comments and prose | `datarecall scan . --min-confidence low` |
+| fail on corrected datasets as well | `datarecall scan . --fail-on withdrawn,superseded,corrected` |
+| report without ever failing | `datarecall scan . --fail-on none` |
+| save the findings for another program | `datarecall scan . --json > findings.json` |
+| read one entry in full | `datarecall show DR-0002` |
+| see every entry | `datarecall list` |
+
+When something turns up, read `applies to` first, since an entry may cover one hosted copy and not yours. Then swap the dataset, remove it, or keep it on purpose with an ignore comment. The exit code is 0 when there is nothing to act on, 1 when there is, and 2 when the scan could not finish.
+
+The same scan is available from Python.
+
+```python
+from datarecall import scan
+
+for f in scan("my_project").findings:
+    print(f.path, f.line, f.advisory.name, f.advisory.status)
+```
+
+The [example notebook](examples/datarecall.ipynb) goes through all of this on a small project, from the first report to a repaired one, and [opens in Colab](https://colab.research.google.com/github/sharing-123/datarecall/blob/main/examples/datarecall.ipynb) with nothing to upload.
 
 ## What it prints
 
@@ -150,6 +178,7 @@ The moving pictures are recorded from the site in `docs`, which draws everything
 python showcase/evidence.py path/to/some/repositories/*
 python showcase/figures.py
 python showcase/record.py
+python showcase/notebook.py
 ```
 
 MIT licensed. The advisories may be reused under the same terms.
