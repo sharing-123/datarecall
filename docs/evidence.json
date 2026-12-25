@@ -328,19 +328,19 @@
  ],
  "labelled": {
   "files": 129,
-  "tp": 75,
-  "fp": 5,
-  "fn": 19,
-  "tn": 30,
-  "precision": 93.8,
+  "tp": 73,
+  "fp": 7,
+  "fn": 18,
+  "tn": 31,
+  "precision": 91.2,
   "precision_ci": [
-   86.2,
-   97.3
+   83.0,
+   95.7
   ],
-  "recall": 79.8,
+  "recall": 80.2,
   "recall_ci": [
-   70.6,
-   86.7
+   70.9,
+   87.1
   ],
   "mistakes": [
    {
@@ -359,6 +359,12 @@
     "row": 20,
     "id": "DR-0028",
     "outcome": "fn",
+    "why": ""
+   },
+   {
+    "row": 21,
+    "id": "DR-0028",
+    "outcome": "fp",
     "why": ""
    },
    {
@@ -410,9 +416,9 @@
     "why": ""
    },
    {
-    "row": 66,
+    "row": 67,
     "id": "DR-0004",
-    "outcome": "fn",
+    "outcome": "fp",
     "why": ""
    },
    {
